@@ -1,0 +1,491 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Joseph & Mariam | Wedding Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --gold: #ad9365;
+    --ivory: #f8f5ed;
+    --dark: #63533d;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--ivory);
+    color: var(--dark);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    text-align: center;
+}
+
+body.locked {
+    overflow: hidden;
+}
+
+#opening {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(
+        ellipse at center,
+        #fffdf7,
+        #e6ddcb
+    );
+    transition: opacity 1s, visibility 1s;
+}
+
+#opening.opened {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+.envelope {
+    position: relative;
+    width: min(300px, 80vw);
+    height: 190px;
+    background: #e7ddc9;
+    box-shadow: 0 15px 45px #63533d25;
+    perspective: 1000px;
+    margin-bottom: 40px;
+}
+
+.envelope::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #f0e8d9;
+    clip-path: polygon(
+        0 0, 50% 55%, 100% 0,
+        100% 100%, 0 100%
+    );
+}
+
+.flap {
+    position: absolute;
+    inset: 0;
+    background: #d9c9ac;
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+    transform-origin: top;
+    transition: transform 1s ease;
+}
+
+.envelope.active .flap {
+    transform: rotateX(180deg);
+}
+
+.seal {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: radial-gradient(#c8b17c, #927343);
+    color: #fff6de;
+    border: 3px double #e0c795;
+    display: grid;
+    place-items: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: 29px;
+    transition: opacity .5s;
+}
+
+.envelope.active .seal {
+    opacity: 0;
+}
+
+button {
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--dark);
+    padding: 15px 30px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: var(--gold);
+    color: white;
+}
+
+.opening-names {
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.hero {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 65px 25px;
+    position: relative;
+    background: radial-gradient(
+        ellipse at center,
+        #fffdf8,
+        #f0e8d8
+    );
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 15px;
+    border: 1px solid #ad936580;
+    pointer-events: none;
+}
+
+.monogram {
+    font-family: 'Great Vibes', cursive;
+    font-size: 95px;
+    color: var(--gold);
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.names {
+    font-family: 'Great Vibes', cursive;
+    font-weight: 400;
+    font-size: clamp(43px, 8vw, 85px);
+    line-height: 1.3;
+}
+
+.ampersand {
+    display: block;
+    color: var(--gold);
+    font-size: .65em;
+    margin: 5px 0;
+}
+
+.welcome {
+    font-size: clamp(19px, 4vw, 27px);
+    font-style: italic;
+    margin-top: 25px;
+}
+
+.gold-line {
+    width: 100px;
+    height: 1px;
+    background: var(--gold);
+    margin: 30px auto;
+}
+
+.date {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    letter-spacing: 5px;
+}
+
+.day {
+    font-size: 19px;
+    letter-spacing: 4px;
+    margin-top: 12px;
+}
+
+.scroll-hint {
+    margin-top: 35px;
+    font-size: 24px;
+    color: var(--gold);
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(8px); }
+}
+
+.hero-content {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 1.5s, transform 1.5s;
+}
+
+.hero-content.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+section {
+    padding: 90px 20px;
+}
+
+.section-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 55px;
+    font-weight: 400;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    font-size: 23px;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 40px auto 0;
+    max-width: 600px;
+}
+
+.time-box {
+    flex: 1;
+    max-width: 120px;
+    border: 1px solid #ad936560;
+    padding: 20px 5px;
+}
+
+.time-box span {
+    display: block;
+    font-size: clamp(30px, 7vw, 50px);
+    color: var(--gold);
+}
+
+.time-box small {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.details {
+    background: #eee6d6;
+}
+
+footer {
+    padding: 45px 20px;
+    background: var(--ivory);
+}
+
+footer .monogram {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+footer p {
+    font-size: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body class="locked">
+
+<div id="opening">
+
+    <p class="eyebrow">You are invited</p>
+
+    <div class="envelope" id="envelope">
+        <div class="flap"></div>
+        <div class="seal">JM</div>
+    </div>
+
+    <p class="opening-names">
+        Joseph &amp; Mariam
+    </p>
+
+    <button id="openButton">
+        OPEN INVITATION
+    </button>
+
+</div>
+
+<main id="invitation" inert>
+
+    <header class="hero">
+
+        <div class="hero-content" id="heroContent">
+
+            <p class="eyebrow">The Wedding Of</p>
+
+            <div class="monogram">JM</div>
+
+            <h1 class="names">
+                Joseph Safwat
+                <span class="ampersand">&amp;</span>
+                Mariam Selwanis
+            </h1>
+
+            <p class="welcome">
+                Welcome to our unforgettable day
+            </p>
+
+            <div class="gold-line"></div>
+
+            <p class="date">16 . 01 . 2027</p>
+            <p class="day">Saturday</p>
+
+            <div class="scroll-hint">&#8595;</div>
+
+        </div>
+
+    </header>
+
+    <section>
+
+        <h2 class="section-title">Save the Date</h2>
+
+        <p class="subtitle">
+            Counting down to our special day
+        </p>
+
+        <div class="countdown">
+
+            <div class="time-box">
+                <span id="days">00</span>
+                <small>Days</small>
+            </div>
+
+            <div class="time-box">
+                <span id="hours">00</span>
+                <small>Hours</small>
+            </div>
+
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <small>Minutes</small>
+            </div>
+
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <small>Seconds</small>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="details">
+
+        <h2 class="section-title">Our Wedding</h2>
+
+        <p class="subtitle">Saturday, January 16, 2027</p>
+
+        <div class="gold-line"></div>
+
+        <p class="subtitle">
+            Wedding details coming soon
+        </p>
+
+    </section>
+
+    <footer>
+
+        <div class="monogram">JM</div>
+
+        <p>With love, Joseph &amp; Mariam</p>
+
+        <p>16 January 2027</p>
+
+    </footer>
+
+</main>
+
+<script>
+
+const openButton = document.getElementById("openButton");
+
+openButton.addEventListener("click", function () {
+
+    openButton.disabled = true;
+
+    document.getElementById("envelope")
+        .classList.add("active");
+
+    setTimeout(function () {
+
+        document.getElementById("opening")
+            .classList.add("opened");
+
+        document.getElementById("invitation")
+            .removeAttribute("inert");
+
+        document.body.classList.remove("locked");
+
+        document.getElementById("heroContent")
+            .classList.add("visible");
+
+    }, 1000);
+
+});
+
+// Egypt local time (UTC+2).
+// Update the time when the wedding schedule is confirmed.
+
+const weddingDate = new Date(
+    "2027-01-16T00:00:00+02:00"
+).getTime();
+
+function updateCountdown() {
+
+    const distance = Math.max(
+        0, weddingDate - Date.now()
+    );
+
+    const days = Math.floor(distance / 86400000);
+
+    const hours = Math.floor(
+        (distance % 86400000) / 3600000
+    );
+
+    const minutes = Math.floor(
+        (distance % 3600000) / 60000
+    );
+
+    const seconds = Math.floor(
+        (distance % 60000) / 1000
+    );
+
+    const values = { days, hours, minutes, seconds };
+
+    Object.entries(values).forEach(([id, value]) => {
+
+        document.getElementById(id).textContent =
+            String(value).padStart(2, "0");
+
+    });
+
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+</script>
+
+</body>
+</html>
